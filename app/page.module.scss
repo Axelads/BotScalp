@@ -1,0 +1,292 @@
+@use 'sass:color';
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $space-lg $space-2xl;
+
+  @include mobile {
+    padding: 0 $space-md $space-xl;
+  }
+}
+
+// ─── Header sticky glass ──────────────────────────────────────────────────────
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  @include flex-between;
+  padding: $space-md $space-lg;
+  margin: 0 (-$space-lg) $space-xl;
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border-bottom: 1px solid $glass-border;
+
+  @include mobile {
+    margin: 0 (-$space-md) $space-lg;
+    padding: $space-sm $space-md;
+    flex-direction: row;
+    align-items: center;
+    gap: $space-sm;
+  }
+}
+
+.logo {
+  @include flex-center;
+  gap: $space-sm;
+}
+
+.logoIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  background: linear-gradient(135deg, #0A84FF 0%, #5E30EB 100%);
+  @include flex-center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(10, 132, 255, 0.35);
+}
+
+.logoText {
+  @include flex-col;
+}
+
+.logoTitle {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.logoSub {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  letter-spacing: 0.01em;
+}
+
+.newAgentBtn {
+  @include button-base;
+  background: $color-primary;
+  color: #fff;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  padding: $space-sm $space-md;
+  border-radius: $radius-full;
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.3);
+  letter-spacing: -0.01em;
+
+  &:hover {
+    background: $color-primary-hover;
+    box-shadow: 0 6px 20px rgba(10, 132, 255, 0.45);
+    transform: translateY(-1px);
+  }
+  &:active { transform: scale(0.96); }
+}
+
+// ─── Stats row ────────────────────────────────────────────────────────────────
+.statsRow {
+  display: flex;
+  gap: $space-sm;
+  margin-bottom: $space-xl;
+
+  @include mobile {
+    gap: $space-xs;
+  }
+}
+
+.statCard {
+  flex: 1;
+  @include flex-col;
+  align-items: center;
+  gap: 2px;
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border: 1px solid $glass-border;
+  border-radius: $radius-lg;
+  padding: $space-md $space-sm;
+  box-shadow: $shadow-sm;
+  transition: border-color $transition-fast;
+
+  &:hover { border-color: rgba(255, 255, 255, 0.16); }
+}
+
+.statValue {
+  font-size: $font-size-2xl;
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.statValueActive { color: $color-success; }
+.statValueAlert  { color: $color-primary; }
+
+// ─── Layout deux colonnes ─────────────────────────────────────────────────────
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: $space-xl;
+  align-items: start;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Section agents ───────────────────────────────────────────────────────────
+.section {
+  @include flex-col;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  @include flex-between;
+  padding: 0 2px;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.02em;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid $glass-border;
+  border-radius: $radius-full;
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  padding: 3px $space-sm;
+}
+
+.agentList {
+  @include flex-col;
+  gap: $space-sm;
+}
+
+.emptyState {
+  @include flex-col;
+  @include flex-center;
+  gap: $space-sm;
+  padding: $space-2xl $space-xl;
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border: 1px solid $glass-border;
+  border-radius: $radius-lg;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 2.5rem;
+  opacity: 0.6;
+}
+
+.emptyText {
+  font-size: $font-size-sm;
+  line-height: 1.6;
+}
+
+// ─── Section alertes ──────────────────────────────────────────────────────────
+.sidePanel {
+  @include flex-col;
+  gap: $space-md;
+  position: sticky;
+  top: 76px;
+}
+
+.listingList {
+  @include flex-col;
+  gap: $space-sm;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.refreshBtn {
+  @include button-base;
+  background: transparent;
+  border: 1px solid $glass-border;
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-full;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+    background: rgba(10, 132, 255, 0.08);
+  }
+}
+
+// ─── Confirm suppression ──────────────────────────────────────────────────────
+.deleteConfirm {
+  @include flex-col;
+  gap: $space-md;
+  position: fixed;
+  bottom: $space-lg;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  min-width: 340px;
+  max-width: 90vw;
+  background: rgba(22, 22, 36, 0.92);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba($color-danger, 0.3);
+  border-radius: $radius-xl;
+  padding: $space-lg;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.deleteText {
+  font-size: $font-size-sm;
+  color: $color-text;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.deleteActions {
+  display: flex;
+  gap: $space-sm;
+}
+
+.confirmBtn {
+  @include button-base;
+  background: $color-danger;
+  color: #fff;
+  flex: 1;
+  border-radius: $radius-md;
+  font-weight: 600;
+
+  &:hover { background: color.adjust($color-danger, $lightness: -8%); }
+}
+
+.cancelDeleteBtn {
+  @include button-base;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid $glass-border;
+  color: $color-text-muted;
+  flex: 1;
+  border-radius: $radius-md;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.11);
+    color: $color-text;
+  }
+}

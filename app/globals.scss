@@ -1,0 +1,59 @@
+@use '../styles/reset';
+@use '../styles/variables' as *;
+
+html, body {
+  background: $color-bg;
+  color: $color-text;
+  font-family: $font-family;
+  font-size: $font-size-md;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+// ─── Gradient orbs (iOS 26 ambient background) ────────────────────────────────
+body {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::before {
+    width: 700px;
+    height: 700px;
+    top: -250px;
+    left: -150px;
+    background: radial-gradient(circle at 40% 40%, rgba(10, 132, 255, 0.18) 0%, transparent 65%);
+    filter: blur(60px);
+  }
+
+  &::after {
+    width: 600px;
+    height: 600px;
+    bottom: -150px;
+    right: -100px;
+    background: radial-gradient(circle at 60% 60%, rgba(94, 48, 235, 0.18) 0%, transparent 65%);
+    filter: blur(60px);
+  }
+}
+
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}

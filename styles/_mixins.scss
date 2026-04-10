@@ -1,0 +1,91 @@
+@use 'variables' as *;
+
+// ─── Flexbox helpers ──────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Card ─────────────────────────────────────────────────────────────────────
+@mixin card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+}
+
+// ─── Button base ─────────────────────────────────────────────────────────────
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  padding: $space-sm $space-md;
+  transition: background $transition-fast, transform $transition-fast, opacity $transition-fast;
+
+  &:active { transform: scale(0.97); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+// ─── Input base ───────────────────────────────────────────────────────────────
+@mixin input-base {
+  background: $color-surface-alt;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-text;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  padding: $space-sm $space-md;
+  transition: border-color $transition-fast;
+  width: 100%;
+
+  &::placeholder { color: $color-text-muted; }
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+}
+
+// ─── Status dot ───────────────────────────────────────────────────────────────
+@mixin status-dot($color) {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-full;
+  background: $color;
+  flex-shrink: 0;
+}
+
+// ─── Truncate text ───────────────────────────────────────────────────────────
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@mixin mobile {
+  @media (max-width: 768px) { @content; }
+}
+
+@mixin tablet {
+  @media (max-width: 1024px) { @content; }
+}

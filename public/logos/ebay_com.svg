@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40" width="56" height="40">
+  <rect width="56" height="40" rx="9" fill="white" stroke="#e8e8e8" stroke-width="1"/>
+  <!-- e -->
+  <text x="4" y="28" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#E53238">e</text>
+  <!-- b -->
+  <text x="16" y="28" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#0064D2">b</text>
+  <!-- a -->
+  <text x="29" y="28" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#F5AF02">a</text>
+  <!-- y -->
+  <text x="41" y="28" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#86B817">y</text>
+</svg>

@@ -1,0 +1,58 @@
+// ─── Colors ───────────────────────────────────────────────────────────────────
+$color-bg:           #08080f;
+$color-surface:      #13131e;
+$color-surface-alt:  #1c1c2a;
+$color-border:       rgba(255, 255, 255, 0.08);
+$color-border-strong: rgba(255, 255, 255, 0.14);
+$color-text:         #e8e8f2;
+$color-text-muted:   #6b6b8e;
+
+// iOS 26 system colors (dark mode)
+$color-primary:       #0A84FF;
+$color-primary-hover: #0070d6;
+$color-success:       #30D158;
+$color-warning:       #FF9F0A;
+$color-danger:        #FF453A;
+
+// ─── Glass ────────────────────────────────────────────────────────────────────
+$glass-bg:       rgba(22, 22, 36, 0.55);
+$glass-bg-hover: rgba(28, 28, 44, 0.65);
+$glass-border:   rgba(255, 255, 255, 0.09);
+$glass-blur:     blur(24px) saturate(180%);
+
+// ─── Typography ───────────────────────────────────────────────────────────────
+$font-family:  -apple-system, 'SF Pro Display', 'SF Pro Text', BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+$font-size-xs: 0.75rem;   // 12px
+$font-size-sm: 0.875rem;  // 14px
+$font-size-md: 1rem;      // 16px
+$font-size-lg: 1.125rem;  // 18px
+$font-size-xl: 1.25rem;   // 20px
+$font-size-2xl: 1.5rem;   // 24px
+
+// ─── Spacing ──────────────────────────────────────────────────────────────────
+$space-xs:  4px;
+$space-sm:  8px;
+$space-md:  16px;
+$space-lg:  24px;
+$space-xl:  32px;
+$space-2xl: 48px;
+
+// ─── Border radius ────────────────────────────────────────────────────────────
+$radius-sm:   8px;
+$radius-md:   14px;
+$radius-lg:   20px;
+$radius-xl:   28px;
+$radius-full: 9999px;
+
+// ─── Shadows ──────────────────────────────────────────────────────────────────
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+$shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+// ─── Transitions ──────────────────────────────────────────────────────────────
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+$max-width: 1200px;
+$sidebar-width: 280px;

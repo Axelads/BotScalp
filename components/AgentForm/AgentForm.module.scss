@@ -1,0 +1,285 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// ─── Overlay ──────────────────────────────────────────────────────────────────
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+
+  @media (min-width: 600px) {
+    align-items: center;
+  }
+}
+
+// ─── Modal ────────────────────────────────────────────────────────────────────
+.modal {
+  @include flex-col;
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: rgba(18, 18, 28, 0.94);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: none;
+  border-radius: $radius-xl $radius-xl 0 0;
+  padding: $space-xs $space-lg $space-xl;
+  box-shadow: 0 -12px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  @media (min-width: 600px) {
+    border-radius: $radius-xl;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: $space-lg;
+    box-shadow: $shadow-lg;
+  }
+}
+
+// ─── Drag handle ──────────────────────────────────────────────────────────────
+.handle {
+  width: 36px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-full;
+  margin: $space-sm auto $space-lg;
+  flex-shrink: 0;
+
+  @media (min-width: 600px) {
+    display: none;
+  }
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.header {
+  @include flex-between;
+  margin-bottom: $space-lg;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.03em;
+}
+
+.closeBtn {
+  @include flex-center;
+  width: 30px;
+  height: 30px;
+  border-radius: $radius-full;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: $color-text-muted;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: $color-text;
+  }
+}
+
+// ─── Form ─────────────────────────────────────────────────────────────────────
+.form {
+  @include flex-col;
+  gap: $space-md;
+}
+
+// ─── Segmented Control ────────────────────────────────────────────────────────
+.segmentedLabel {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: $space-xs;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: $radius-md;
+  padding: 4px;
+  gap: 3px;
+}
+
+.segment {
+  @include flex-center;
+  gap: 6px;
+  padding: 10px $space-sm;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: $color-text-muted;
+  font-family: $font-family;
+  font-size: $font-size-xs;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-fast;
+  white-space: nowrap;
+
+  &:hover {
+    color: $color-text;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  // Compound selector : spécificité (0,2,0) > hover (0,1,1) → l'actif gagne toujours
+  &.segmentActive {
+    background: $color-primary;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba($color-primary, 0.45);
+
+    &:hover {
+      background: $color-primary-hover;
+      color: #fff;
+    }
+  }
+}
+
+.segmentLogo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+// ─── Field groups ─────────────────────────────────────────────────────────────
+.group {
+  @include flex-col;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.groupLabel {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 0 $space-xs;
+}
+
+.field {
+  @include flex-col;
+  gap: 2px;
+  padding: 10px $space-md;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+
+  &:last-child { border-bottom: none; }
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fieldInput {
+  background: transparent;
+  border: none;
+  color: $color-text;
+  font-family: $font-family;
+  font-size: $font-size-md;
+  padding: 0;
+  width: 100%;
+  outline: none;
+
+  &::placeholder { color: rgba(255, 255, 255, 0.18); }
+
+  &[type='number']::-webkit-outer-spin-button,
+  &[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; }
+  &[type='number'] { -moz-appearance: textfield; }
+}
+
+// ─── Range prix inline ────────────────────────────────────────────────────────
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.fieldDivider {
+  background: rgba(255, 255, 255, 0.07);
+  align-self: stretch;
+}
+
+// ─── Hint ─────────────────────────────────────────────────────────────────────
+.hint {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  padding: $space-xs $space-md 0;
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+.footer {
+  @include flex-col;
+  gap: $space-sm;
+  margin-top: $space-xs;
+}
+
+.submitBtn {
+  @include button-base;
+  background: $color-primary;
+  color: #fff;
+  width: 100%;
+  padding: 14px;
+  font-size: $font-size-md;
+  font-weight: 600;
+  border-radius: $radius-md;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 16px rgba($color-primary, 0.35);
+
+  &:hover {
+    background: $color-primary-hover;
+    box-shadow: 0 6px 20px rgba($color-primary, 0.5);
+  }
+  &:disabled { opacity: 0.5; box-shadow: none; }
+}
+
+.cancelBtn {
+  @include button-base;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: $color-text-muted;
+  width: 100%;
+  padding: 12px;
+  font-size: $font-size-sm;
+  border-radius: $radius-md;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: $color-text;
+  }
+}
+
+// ─── Error ────────────────────────────────────────────────────────────────────
+.error {
+  background: rgba($color-danger, 0.1);
+  border: 1px solid rgba($color-danger, 0.25);
+  border-radius: $radius-md;
+  color: $color-danger;
+  font-size: $font-size-sm;
+  padding: $space-sm $space-md;
+  text-align: center;
+}

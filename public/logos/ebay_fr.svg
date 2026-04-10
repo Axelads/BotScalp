@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40" width="56" height="40">
+  <rect width="56" height="40" rx="9" fill="white" stroke="#e8e8e8" stroke-width="1"/>
+  <!-- e -->
+  <text x="4" y="25" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="19" fill="#E53238">e</text>
+  <!-- b -->
+  <text x="15" y="25" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="19" fill="#0064D2">b</text>
+  <!-- a -->
+  <text x="26" y="25" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="19" fill="#F5AF02">a</text>
+  <!-- y -->
+  <text x="37" y="25" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="19" fill="#86B817">y</text>
+  <!-- .fr -->
+  <text x="7" y="36" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#555">.fr</text>
+</svg>
